@@ -1,4 +1,4 @@
-use std::{fs, process::Command};
+use std::{fs, path::PathBuf, process::Command};
 
 use osdk_rs_gen::{CodegenOptions, format_with_rustfmt, generate_from_json};
 
