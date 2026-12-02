@@ -1,4 +1,4 @@
-use std::{fs, path::PathBuf, process::Command};
+use std::{fs, process::Command};
 
 use osdk_rs_gen::{CodegenOptions, format_with_rustfmt, generate_from_json};
 
@@ -79,12 +79,18 @@ tokio={{ version="1", features=["macros","rt"] }}
         ),
     )
     .unwrap();
-    let output = Command::new("cargo")
+    let mut command = Command::new("cargo");
+    command
         .args(["check", "--quiet"])
         .current_dir(&root)
-        .env("CARGO_TARGET_DIR", root.join("target"))
-        .output()
-        .unwrap();
+        .env("CARGO_TARGET_DIR", root.join("target"));
+    if let Ok(cargo_home) = std::env::var("CARGO_HOME") {
+        command.env("CARGO_HOME", cargo_home);
+    }
+    if let Ok(rustup_home) = std::env::var("RUSTUP_HOME") {
+        command.env("RUSTUP_HOME", rustup_home);
+    }
+    let output = command.output().unwrap();
     assert!(
         output.status.success(),
         "stdout={}\nstderr={}",
