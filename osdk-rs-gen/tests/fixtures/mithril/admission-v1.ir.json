@@ -1,0 +1,1044 @@
+{
+  "actions": [
+    {
+      "apiName": "decideAdmission",
+      "displayName": "Decide admission (admit)",
+      "fixed": [
+        {
+          "property": "decision",
+          "type": "string",
+          "value": "admit"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/admission/v1#decideAdmission",
+      "kind": "create",
+      "objectType": "admissionDecision",
+      "parameters": [
+        "activityId",
+        "admissionId",
+        "decidedAt",
+        "deferredActivityId",
+        "deferredQueueResult",
+        "id",
+        "ownerApprovalSteps",
+        "planDigest",
+        "retryAfterMinutes",
+        "rule",
+        "rules",
+        "validUntil"
+      ]
+    },
+    {
+      "apiName": "deferAdmission",
+      "displayName": "Defer admission",
+      "fixed": [
+        {
+          "property": "decision",
+          "type": "string",
+          "value": "defer"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/admission/v1#deferAdmission",
+      "kind": "create",
+      "objectType": "admissionDecision",
+      "parameters": [
+        "activityId",
+        "admissionId",
+        "decidedAt",
+        "deferredActivityId",
+        "deferredQueueResult",
+        "id",
+        "ownerApprovalSteps",
+        "planDigest",
+        "retryAfterMinutes",
+        "rule",
+        "rules",
+        "validUntil"
+      ]
+    },
+    {
+      "apiName": "recordDeferredActivity",
+      "displayName": "Record deferred activity",
+      "iri": "https://mithril.fund/ns/admission/v1#recordDeferredActivity",
+      "kind": "modify",
+      "objectType": "admissionDecision",
+      "parameters": [
+        "deferredActivityId",
+        "deferredQueueResult"
+      ]
+    },
+    {
+      "apiName": "recordDiskCheck",
+      "displayName": "Record disk check",
+      "iri": "https://mithril.fund/ns/admission/v1#recordDiskCheck",
+      "kind": "create",
+      "objectType": "diskCheck"
+    },
+    {
+      "apiName": "recordFolderLease",
+      "displayName": "Record folder lease",
+      "iri": "https://mithril.fund/ns/admission/v1#recordFolderLease",
+      "kind": "create",
+      "objectType": "folderLease",
+      "parameters": [
+        "admissionId",
+        "claimedAt",
+        "facts",
+        "holder",
+        "id",
+        "leaseKind",
+        "path",
+        "result",
+        "rule",
+        "source",
+        "state"
+      ]
+    },
+    {
+      "apiName": "recordPermissionCheck",
+      "displayName": "Record permission check",
+      "iri": "https://mithril.fund/ns/admission/v1#recordPermissionCheck",
+      "kind": "create",
+      "objectType": "permissionCheck"
+    },
+    {
+      "apiName": "recordResourceCheck",
+      "displayName": "Record resource check",
+      "iri": "https://mithril.fund/ns/admission/v1#recordResourceCheck",
+      "kind": "create",
+      "objectType": "resourceCheck"
+    },
+    {
+      "apiName": "refuseAdmission",
+      "displayName": "Refuse admission",
+      "fixed": [
+        {
+          "property": "decision",
+          "type": "string",
+          "value": "refuse"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/admission/v1#refuseAdmission",
+      "kind": "create",
+      "objectType": "admissionDecision",
+      "parameters": [
+        "activityId",
+        "admissionId",
+        "decidedAt",
+        "deferredActivityId",
+        "deferredQueueResult",
+        "id",
+        "ownerApprovalSteps",
+        "planDigest",
+        "retryAfterMinutes",
+        "rule",
+        "rules",
+        "validUntil"
+      ]
+    },
+    {
+      "apiName": "releaseAdmission",
+      "displayName": "Release admission",
+      "fixed": [
+        {
+          "property": "state",
+          "type": "string",
+          "value": "released"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/admission/v1#releaseAdmission",
+      "kind": "modify",
+      "objectType": "admissionRequest",
+      "parameters": [
+        "releaseReason",
+        "releasedAt"
+      ]
+    },
+    {
+      "apiName": "releaseFolderLease",
+      "displayName": "Release folder lease",
+      "fixed": [
+        {
+          "property": "state",
+          "type": "string",
+          "value": "released"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/admission/v1#releaseFolderLease",
+      "kind": "modify",
+      "objectType": "folderLease",
+      "parameters": [
+        "releasedAt"
+      ]
+    },
+    {
+      "apiName": "requestAdmission",
+      "displayName": "Request admission",
+      "fixed": [
+        {
+          "property": "state",
+          "type": "string",
+          "value": "requested"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/admission/v1#requestAdmission",
+      "kind": "create",
+      "objectType": "admissionRequest",
+      "parameters": [
+        "activityId",
+        "actorKind",
+        "actorName",
+        "actorSessionId",
+        "host",
+        "id",
+        "intendedSteps",
+        "label",
+        "paths",
+        "planDigest",
+        "requestedAt"
+      ]
+    }
+  ],
+  "interfaces": [],
+  "links": [
+    {
+      "apiName": "admissionDecisions",
+      "cardinality": "one-to-many",
+      "foreignKeyObject": "admissionDecision",
+      "foreignKeyProperty": "admissionId",
+      "iri": "https://mithril.fund/ns/admission/v1#admissionDecisions",
+      "noun": "admissionRequest",
+      "objectType": "admissionDecision",
+      "sourceDirection": "admissionRequest",
+      "sourceRequired": false,
+      "targetDirection": "decisions",
+      "targetRequired": false,
+      "targetType": "admissionRequest"
+    },
+    {
+      "apiName": "admissionDiskChecks",
+      "cardinality": "one-to-many",
+      "foreignKeyObject": "diskCheck",
+      "foreignKeyProperty": "admissionId",
+      "iri": "https://mithril.fund/ns/admission/v1#admissionDiskChecks",
+      "noun": "admissionRequest",
+      "objectType": "diskCheck",
+      "sourceDirection": "admissionRequest",
+      "sourceRequired": false,
+      "targetDirection": "diskChecks",
+      "targetRequired": false,
+      "targetType": "admissionRequest"
+    },
+    {
+      "apiName": "admissionFolderLeases",
+      "cardinality": "one-to-many",
+      "foreignKeyObject": "folderLease",
+      "foreignKeyProperty": "admissionId",
+      "iri": "https://mithril.fund/ns/admission/v1#admissionFolderLeases",
+      "noun": "admissionRequest",
+      "objectType": "folderLease",
+      "sourceDirection": "admissionRequest",
+      "sourceRequired": false,
+      "targetDirection": "folderLeases",
+      "targetRequired": false,
+      "targetType": "admissionRequest"
+    },
+    {
+      "apiName": "admissionPermissionChecks",
+      "cardinality": "one-to-many",
+      "foreignKeyObject": "permissionCheck",
+      "foreignKeyProperty": "admissionId",
+      "iri": "https://mithril.fund/ns/admission/v1#admissionPermissionChecks",
+      "noun": "admissionRequest",
+      "objectType": "permissionCheck",
+      "sourceDirection": "admissionRequest",
+      "sourceRequired": false,
+      "targetDirection": "permissionChecks",
+      "targetRequired": false,
+      "targetType": "admissionRequest"
+    },
+    {
+      "apiName": "admissionResourceChecks",
+      "cardinality": "one-to-many",
+      "foreignKeyObject": "resourceCheck",
+      "foreignKeyProperty": "admissionId",
+      "iri": "https://mithril.fund/ns/admission/v1#admissionResourceChecks",
+      "noun": "admissionRequest",
+      "objectType": "resourceCheck",
+      "sourceDirection": "admissionRequest",
+      "sourceRequired": false,
+      "targetDirection": "resourceChecks",
+      "targetRequired": false,
+      "targetType": "admissionRequest"
+    }
+  ],
+  "namespace": "https://mithril.fund/ns/admission/v1#",
+  "objectTypes": [
+    {
+      "apiName": "admissionDecision",
+      "displayName": "Admission decision",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/admission/v1#admissionDecision",
+      "pluralDisplayName": "Admission decisions",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "activityId",
+          "array": false,
+          "displayName": "Activity ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.activityId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "admissionId",
+          "array": false,
+          "displayName": "Admission ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.admissionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "decidedAt",
+          "array": false,
+          "displayName": "Decided at",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.decidedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "decision",
+          "array": false,
+          "displayName": "Decision",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.decision",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "deferredActivityId",
+          "array": false,
+          "displayName": "Deferred activity ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.deferredActivityId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "deferredQueueResult",
+          "array": false,
+          "displayName": "Deferred queue result",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.deferredQueueResult",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "ownerApprovalSteps",
+          "array": false,
+          "displayName": "Owner approval steps",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.ownerApprovalSteps",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "planDigest",
+          "array": false,
+          "displayName": "Plan digest",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.planDigest",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "retryAfterMinutes",
+          "array": false,
+          "displayName": "Retry after minutes",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.retryAfterMinutes",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "rule",
+          "array": false,
+          "displayName": "Rule",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.rule",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "rules",
+          "array": false,
+          "displayName": "Rules",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.rules",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "validUntil",
+          "array": false,
+          "displayName": "Valid until",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionDecision.validUntil",
+          "required": false,
+          "type": "timestamp"
+        }
+      ],
+      "titleProperty": "rule"
+    },
+    {
+      "apiName": "admissionRequest",
+      "displayName": "Admission request",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/admission/v1#admissionRequest",
+      "pluralDisplayName": "Admission requests",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "activityId",
+          "array": false,
+          "displayName": "Activity ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.activityId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "actorKind",
+          "array": false,
+          "displayName": "Actor kind",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.actorKind",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "actorName",
+          "array": false,
+          "displayName": "Actor name",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.actorName",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "actorSessionId",
+          "array": false,
+          "displayName": "Actor session ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.actorSessionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "host",
+          "array": false,
+          "displayName": "Host",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.host",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "intendedSteps",
+          "array": false,
+          "displayName": "Intended steps",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.intendedSteps",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "paths",
+          "array": false,
+          "displayName": "Paths",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.paths",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "planDigest",
+          "array": false,
+          "displayName": "Plan digest",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.planDigest",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "releasedAt",
+          "array": false,
+          "displayName": "Released at",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.releasedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "releaseReason",
+          "array": false,
+          "displayName": "Release reason",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.releaseReason",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "requestedAt",
+          "array": false,
+          "displayName": "Requested at",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.requestedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "state",
+          "array": false,
+          "displayName": "State",
+          "iri": "https://mithril.fund/ns/admission/v1#admissionRequest.state",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "label"
+    },
+    {
+      "apiName": "diskCheck",
+      "displayName": "Disk check",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/admission/v1#diskCheck",
+      "pluralDisplayName": "Disk checks",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "admissionId",
+          "array": false,
+          "displayName": "Admission ID",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.admissionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "checkedAt",
+          "array": false,
+          "displayName": "Checked at",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.checkedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "facts",
+          "array": false,
+          "displayName": "Facts",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.facts",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "floorMiB",
+          "array": false,
+          "displayName": "Floor mi b",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.floorMiB",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "freeMiB",
+          "array": false,
+          "displayName": "Free mi b",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.freeMiB",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "mounted",
+          "array": false,
+          "displayName": "Mounted",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.mounted",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "path",
+          "array": false,
+          "displayName": "Path",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.path",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "result",
+          "array": false,
+          "displayName": "Result",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.result",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "rule",
+          "array": false,
+          "displayName": "Rule",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.rule",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "source",
+          "array": false,
+          "displayName": "Source",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "storageRoot",
+          "array": false,
+          "displayName": "Storage root",
+          "iri": "https://mithril.fund/ns/admission/v1#diskCheck.storageRoot",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "path"
+    },
+    {
+      "apiName": "folderLease",
+      "displayName": "Folder lease",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/admission/v1#folderLease",
+      "pluralDisplayName": "Folder leases",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "admissionId",
+          "array": false,
+          "displayName": "Admission ID",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.admissionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "claimedAt",
+          "array": false,
+          "displayName": "Claimed at",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.claimedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "facts",
+          "array": false,
+          "displayName": "Facts",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.facts",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "holder",
+          "array": false,
+          "displayName": "Holder",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.holder",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "leaseKind",
+          "array": false,
+          "displayName": "Lease kind",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.leaseKind",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "path",
+          "array": false,
+          "displayName": "Path",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.path",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "releasedAt",
+          "array": false,
+          "displayName": "Released at",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.releasedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "result",
+          "array": false,
+          "displayName": "Result",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.result",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "rule",
+          "array": false,
+          "displayName": "Rule",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.rule",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "source",
+          "array": false,
+          "displayName": "Source",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "state",
+          "array": false,
+          "displayName": "State",
+          "iri": "https://mithril.fund/ns/admission/v1#folderLease.state",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "path"
+    },
+    {
+      "apiName": "permissionCheck",
+      "displayName": "Permission check",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/admission/v1#permissionCheck",
+      "pluralDisplayName": "Permission checks",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "admissionId",
+          "array": false,
+          "displayName": "Admission ID",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.admissionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "checkedAt",
+          "array": false,
+          "displayName": "Checked at",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.checkedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "connected",
+          "array": false,
+          "displayName": "Connected",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.connected",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "facts",
+          "array": false,
+          "displayName": "Facts",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.facts",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "need",
+          "array": false,
+          "displayName": "Need",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.need",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "permissionOwner",
+          "array": false,
+          "displayName": "Permission owner",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.permissionOwner",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "result",
+          "array": false,
+          "displayName": "Result",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.result",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "rule",
+          "array": false,
+          "displayName": "Rule",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.rule",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "scope",
+          "array": false,
+          "displayName": "Scope",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.scope",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "source",
+          "array": false,
+          "displayName": "Source",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "stepId",
+          "array": false,
+          "displayName": "Step ID",
+          "iri": "https://mithril.fund/ns/admission/v1#permissionCheck.stepId",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "need"
+    },
+    {
+      "apiName": "resourceCheck",
+      "displayName": "Resource check",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/admission/v1#resourceCheck",
+      "pluralDisplayName": "Resource checks",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "admissionId",
+          "array": false,
+          "displayName": "Admission ID",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.admissionId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "checkedAt",
+          "array": false,
+          "displayName": "Checked at",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.checkedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "facts",
+          "array": false,
+          "displayName": "Facts",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.facts",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/admission/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "inferenceReachable",
+          "array": false,
+          "displayName": "Inference reachable",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.inferenceReachable",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "internalFreeMiB",
+          "array": false,
+          "displayName": "Internal free mi b",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.internalFreeMiB",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/admission/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "liveAgents",
+          "array": false,
+          "displayName": "Live agents",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.liveAgents",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "result",
+          "array": false,
+          "displayName": "Result",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.result",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "rule",
+          "array": false,
+          "displayName": "Rule",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.rule",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "source",
+          "array": false,
+          "displayName": "Source",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.source",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "swapMiB",
+          "array": false,
+          "displayName": "Swap mi b",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.swapMiB",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "workers",
+          "array": false,
+          "displayName": "Workers",
+          "iri": "https://mithril.fund/ns/admission/v1#resourceCheck.workers",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "titleProperty": "rule"
+    }
+  ],
+  "ontologyId": "https://mithril.fund/ontology/admission-v1",
+  "schemaVersion": "mithril-osdk-ir/1",
+  "sharedPropertyTypes": [],
+  "valueTypes": []
+}

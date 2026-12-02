@@ -1,0 +1,329 @@
+{
+  "actions": [
+    {
+      "apiName": "cancelDeferred",
+      "displayName": "Cancel deferred activity",
+      "iri": "https://mithril.fund/ns/deferred-work/v1#cancelDeferred",
+      "kind": "modify",
+      "objectType": "DeferredActivity"
+    },
+    {
+      "apiName": "completeDeferred",
+      "displayName": "Complete deferred activity",
+      "iri": "https://mithril.fund/ns/deferred-work/v1#completeDeferred",
+      "kind": "modify",
+      "objectType": "DeferredActivity"
+    },
+    {
+      "apiName": "dispatchDeferred",
+      "displayName": "Dispatch deferred activity",
+      "iri": "https://mithril.fund/ns/deferred-work/v1#dispatchDeferred",
+      "kind": "modify",
+      "objectType": "DeferredActivity"
+    },
+    {
+      "apiName": "enqueueDeferred",
+      "displayName": "Enqueue deferred activity",
+      "iri": "https://mithril.fund/ns/deferred-work/v1#enqueueDeferred",
+      "kind": "create",
+      "objectType": "DeferredActivity"
+    },
+    {
+      "apiName": "failDeferred",
+      "displayName": "Fail deferred activity",
+      "iri": "https://mithril.fund/ns/deferred-work/v1#failDeferred",
+      "kind": "modify",
+      "objectType": "DeferredActivity"
+    }
+  ],
+  "interfaces": [],
+  "links": [],
+  "namespace": "https://mithril.fund/ns/deferred-work/v1#",
+  "objectTypes": [
+    {
+      "apiName": "DeferredActivity",
+      "displayName": "Deferred activity",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity",
+      "pluralDisplayName": "Deferred activities",
+      "primaryKey": "activityId",
+      "properties": [
+        {
+          "apiName": "activityId",
+          "array": false,
+          "displayName": "Activity ID",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.activityId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "admitArgs",
+          "array": false,
+          "displayName": "Admit args",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.admitArgs",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "attempts",
+          "array": false,
+          "displayName": "Attempts",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.attempts",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "bot",
+          "array": false,
+          "displayName": "Bot",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.bot",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "createdAt",
+          "array": false,
+          "displayName": "Created at",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.createdAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "hostId",
+          "array": false,
+          "displayName": "Host ID",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.hostId",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "item",
+          "array": false,
+          "displayName": "Item",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.item",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "key",
+          "array": false,
+          "displayName": "Key",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.key",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "kind",
+          "array": false,
+          "displayName": "Kind",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.kind",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "lastResult",
+          "array": false,
+          "displayName": "Last result",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.lastResult",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "payload",
+          "array": false,
+          "displayName": "Payload",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.payload",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "priority",
+          "array": false,
+          "displayName": "Priority",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.priority",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "status",
+          "array": false,
+          "displayName": "Status",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "title",
+          "array": false,
+          "displayName": "Title",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.title",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "updatedAt",
+          "array": false,
+          "displayName": "Updated at",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredActivity.updatedAt",
+          "required": false,
+          "type": "timestamp"
+        }
+      ],
+      "titleProperty": "title"
+    },
+    {
+      "apiName": "DeferredDispatchPolicy",
+      "displayName": "Deferred dispatch policy",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredDispatchPolicy",
+      "pluralDisplayName": "Deferred dispatch policies",
+      "primaryKey": "hostId",
+      "properties": [
+        {
+          "apiName": "hostId",
+          "array": false,
+          "displayName": "Host ID",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredDispatchPolicy.hostId",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "maxAttempts",
+          "array": false,
+          "displayName": "Max attempts",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredDispatchPolicy.maxAttempts",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "maxPerTick",
+          "array": false,
+          "displayName": "Max per tick",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredDispatchPolicy.maxPerTick",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "redispatchAfterMinutes",
+          "array": false,
+          "displayName": "Redispatch after minutes",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredDispatchPolicy.redispatchAfterMinutes",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "reserveSlots",
+          "array": false,
+          "displayName": "Reserve slots",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#DeferredDispatchPolicy.reserveSlots",
+          "required": false,
+          "type": "integer"
+        }
+      ],
+      "titleProperty": "hostId"
+    },
+    {
+      "apiName": "ResumeKind",
+      "displayName": "Resume kind",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/deferred-work/v1#ResumeKind",
+      "pluralDisplayName": "Resume kinds",
+      "primaryKey": "kind",
+      "properties": [
+        {
+          "apiName": "defaultPriority",
+          "array": false,
+          "displayName": "Default priority",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#ResumeKind.defaultPriority",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "description",
+          "array": false,
+          "displayName": "Description",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#ResumeKind.description",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "doneWhen",
+          "array": false,
+          "displayName": "Done when",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#ResumeKind.doneWhen",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "kind",
+          "array": false,
+          "displayName": "Kind",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#ResumeKind.kind",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "spawnsWorkers",
+          "array": false,
+          "displayName": "Spawns workers",
+          "iri": "https://mithril.fund/ns/deferred-work/v1#ResumeKind.spawnsWorkers",
+          "required": false,
+          "type": "boolean"
+        }
+      ],
+      "titleProperty": "kind"
+    }
+  ],
+  "ontologyId": "https://mithril.fund/ontology/deferred-work-v1",
+  "schemaVersion": "mithril-osdk-ir/1",
+  "sharedPropertyTypes": [],
+  "valueTypes": []
+}
