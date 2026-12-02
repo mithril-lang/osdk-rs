@@ -1,0 +1,36 @@
+[package]
+name = "osdk-rs"
+description = "Unofficial async Rust client and types for the Palantir Foundry Platform API"
+readme = "../README.md"
+keywords = ["foundry", "ontology", "osdk", "palantir"]
+categories = ["api-bindings", "asynchronous"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+futures.workspace = true
+http.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["sync"] }
+tracing.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true
+tokio.workspace = true
+wiremock = "0.6.5"
+
+[[example]]
+name = "list_objects"
+
+[[example]]
+name = "apply_action"
+

@@ -1,0 +1,25 @@
+[package]
+name = "osdk-rs-gen"
+description = "Unofficial Rust code generator for Palantir Foundry Ontology metadata"
+readme = "../README.md"
+keywords = ["foundry", "ontology", "codegen", "osdk"]
+categories = ["development-tools", "api-bindings"]
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+
+[dependencies]
+clap.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+
+[[bin]]
+name = "osdk-rs-gen"
+path = "src/main.rs"
+
