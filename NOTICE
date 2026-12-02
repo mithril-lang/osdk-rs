@@ -1,0 +1,12 @@
+osdk-rs
+Copyright 2026 Mithril contributors
+
+This product includes API shapes derived from Palantir Technologies'
+publicly documented Foundry Platform APIs and, where necessary, the
+Apache-2.0-licensed palantir/foundry-platform-python and palantir/osdk-ts
+repositories. No source code from those repositories is copied. All Rust
+implementation code is original work.
+
+Palantir Foundry Platform SDKs are licensed under the Apache License 2.0.
+"Palantir" and "Foundry" are trademarks of Palantir Technologies Inc.
+
