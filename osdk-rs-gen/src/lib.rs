@@ -1,4 +1,4 @@
-//! Deterministic code generation from Foundry Ontology metadata.
+//! Deterministic code generation from Foundry metadata and Ontology-as-Code inputs.
 
 #![forbid(unsafe_code)]
 
@@ -11,6 +11,8 @@ use std::{
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+pub mod oac;
+
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OntologyMetadata {
@@ -22,6 +24,14 @@ pub struct OntologyMetadata {
     pub object_types: Vec<ObjectTypeMetadata>,
     #[serde(default)]
     pub action_types: Vec<ActionTypeMetadata>,
+    #[serde(default)]
+    pub link_types: Vec<LinkTypeMetadata>,
+    #[serde(default)]
+    pub interfaces: Vec<InterfaceMetadata>,
+    #[serde(default)]
+    pub shared_property_types: Vec<SharedPropertyMetadata>,
+    #[serde(default)]
+    pub value_types: Vec<ValueTypeMetadata>,
     #[serde(default)]
     pub query_types: Vec<QueryTypeMetadata>,
     #[serde(flatten)]
@@ -36,6 +46,8 @@ pub struct ObjectTypeMetadata {
     pub primary_key: Option<String>,
     #[serde(default)]
     pub properties: Vec<PropertyMetadata>,
+    #[serde(default)]
+    pub implements: Vec<String>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -81,6 +93,8 @@ pub struct ActionTypeMetadata {
     pub api_name: String,
     #[serde(default)]
     pub parameters: Vec<ParameterMetadata>,
+    #[serde(default)]
+    pub ontology_api_name: String,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -91,6 +105,64 @@ pub struct QueryTypeMetadata {
     pub api_name: String,
     #[serde(default)]
     pub parameters: Vec<ParameterMetadata>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LinkTypeMetadata {
+    pub api_name: String,
+    #[serde(default)]
+    pub ontology_api_name: String,
+    #[serde(default)]
+    pub source_type: String,
+    #[serde(default)]
+    pub target_type: String,
+    #[serde(default)]
+    pub source_direction: String,
+    #[serde(default)]
+    pub target_direction: String,
+    #[serde(default)]
+    pub cardinality: String,
+    #[serde(default)]
+    pub foreign_key_property: Option<String>,
+    #[serde(default)]
+    pub foreign_key_object: Option<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct InterfaceMetadata {
+    pub api_name: String,
+    #[serde(default)]
+    pub properties: Vec<PropertyMetadata>,
+    #[serde(default)]
+    pub extends: Vec<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SharedPropertyMetadata {
+    pub api_name: String,
+    #[serde(default)]
+    pub data_type: Option<DataTypeMetadata>,
+    #[serde(default)]
+    pub nullable: bool,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ValueTypeMetadata {
+    pub api_name: String,
+    #[serde(default)]
+    pub data_type: Option<DataTypeMetadata>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -127,6 +199,8 @@ pub enum Error {
     InvalidIdentifier(String),
     #[error("unknown filter name: {0}")]
     UnknownFilter(String),
+    #[error("invalid Ontology-as-Code input: {0}")]
+    Oac(String),
 }
 
 pub type Result<T> = std::result::Result<T, Error>;
@@ -155,13 +229,47 @@ pub fn generate(metadata: &OntologyMetadata, options: &CodegenOptions) -> Result
     )
     .expect("writing to String cannot fail");
 
+    let filtered_objects = metadata
+        .object_types
+        .iter()
+        .filter(|object| object_filter.is_empty() || object_filter.contains(&object.api_name));
+    let mut generated_names = BTreeMap::new();
+    for object in filtered_objects {
+        let generated_name = model_type_name(&object.api_name);
+        if let Some(existing) = generated_names.insert(generated_name.clone(), &object.api_name) {
+            return Err(Error::Oac(format!(
+                "object types {existing} and {} both map to Rust type {generated_name}",
+                object.api_name
+            )));
+        }
+    }
+
     let mut object_types = metadata.object_types.iter().collect::<Vec<_>>();
-    object_types.sort_by(|left, right| left.api_name.cmp(&right.api_name));
+    object_types.sort_by(|left, right| {
+        model_type_name(&left.api_name).cmp(&model_type_name(&right.api_name))
+    });
     for object in object_types {
         if !object_filter.is_empty() && !object_filter.contains(&object.api_name) {
             continue;
         }
         generate_object_type(&mut output, object)?;
+    }
+
+    let mut links = metadata.link_types.iter().collect::<Vec<_>>();
+    links.sort_by(|left, right| left.api_name.cmp(&right.api_name));
+    for link in links {
+        if !object_filter.is_empty()
+            && !object_filter.contains(&link.source_type)
+            && !object_filter.contains(&link.target_type)
+        {
+            continue;
+        }
+        let ontology = if link.ontology_api_name.is_empty() {
+            ontology_name
+        } else {
+            &link.ontology_api_name
+        };
+        generate_link(&mut output, ontology, link)?;
     }
 
     let mut actions = metadata.action_types.iter().collect::<Vec<_>>();
@@ -170,7 +278,12 @@ pub fn generate(metadata: &OntologyMetadata, options: &CodegenOptions) -> Result
         if !action_filter.is_empty() && !action_filter.contains(&action.api_name) {
             continue;
         }
-        generate_action(&mut output, ontology_name, action)?;
+        let ontology = if action.ontology_api_name.is_empty() {
+            ontology_name
+        } else {
+            &action.ontology_api_name
+        };
+        generate_action(&mut output, ontology, action)?;
     }
 
     let mut queries = metadata.query_types.iter().collect::<Vec<_>>();
@@ -229,25 +342,14 @@ pub fn write_module(output: &Path, source: &str) -> Result<()> {
 }
 
 fn normalize_filter(names: &[String]) -> Result<BTreeSet<String>> {
-    names
-        .iter()
-        .map(|name| {
-            if name.is_empty()
-                || !name
-                    .chars()
-                    .all(|character| character.is_ascii_alphanumeric() || character == '_')
-            {
-                Err(Error::InvalidIdentifier(name.clone()))
-            } else {
-                Ok(name.clone())
-            }
-        })
-        .collect()
+    if let Some(name) = names.iter().find(|name| name.is_empty()) {
+        return Err(Error::InvalidIdentifier(name.clone()));
+    }
+    Ok(names.iter().cloned().collect())
 }
 
 fn generate_object_type(output: &mut String, object: &ObjectTypeMetadata) -> Result<()> {
-    validate_identifier(&object.api_name)?;
-    let generated_type_name = pascal_case(&object.api_name);
+    let generated_type_name = model_type_name(&object.api_name);
     let primary_key = object.primary_key.as_deref().unwrap_or("primaryKey");
     let primary_property = object
         .properties
@@ -279,7 +381,6 @@ fn generate_object_type(output: &mut String, object: &ObjectTypeMetadata) -> Res
     let mut properties = object.properties.iter().collect::<Vec<_>>();
     properties.sort_by(|left, right| left.api_name.cmp(&right.api_name));
     for property in properties {
-        validate_identifier(&property.api_name)?;
         if property
             .data_type
             .as_ref()
@@ -300,7 +401,7 @@ fn generate_object_type(output: &mut String, object: &ObjectTypeMetadata) -> Res
             output,
             "    #[serde(rename = {})]\n    pub {}: {},",
             rust_string(&property.api_name),
-            snake_case(&property.api_name),
+            rust_identifier(&snake_case(&property.api_name)),
             field_type
         )
         .expect("writing to String cannot fail");
@@ -324,7 +425,7 @@ fn generate_object_type(output: &mut String, object: &ObjectTypeMetadata) -> Res
     writeln!(
         output,
         "    fn primary_key(&self) -> &Self::PrimaryKey {{ &self.{} }}",
-        snake_case(primary_key)
+        rust_identifier(&snake_case(primary_key))
     )
     .expect("writing to String cannot fail");
     output.push_str("}\n\n");
@@ -333,7 +434,7 @@ fn generate_object_type(output: &mut String, object: &ObjectTypeMetadata) -> Res
         .expect("writing to String cannot fail");
     writeln!(output, "impl {generated_type_name}Where {{").expect("writing to String cannot fail");
     for property in &object.properties {
-        let name = snake_case(&property.api_name);
+        let name = rust_identifier(&snake_case(&property.api_name));
         let api_name = rust_string(&property.api_name);
         for operation in ["eq", "gt", "lt", "gte", "lte", "contains", "starts_with"] {
             writeln!(
@@ -363,8 +464,7 @@ fn generate_object_type(output: &mut String, object: &ObjectTypeMetadata) -> Res
 }
 
 fn generate_action(output: &mut String, ontology: &str, action: &ActionTypeMetadata) -> Result<()> {
-    validate_identifier(&action.api_name)?;
-    let type_name = pascal_case(&action.api_name);
+    let type_name = model_type_name(&action.api_name);
     generate_parameters(output, &format!("{type_name}Params"), &action.parameters)?;
     writeln!(output, "impl Action for {type_name}Params {{")
         .expect("writing to String cannot fail");
@@ -391,9 +491,34 @@ fn generate_action(output: &mut String, ontology: &str, action: &ActionTypeMetad
     Ok(())
 }
 
+fn generate_link(output: &mut String, ontology: &str, link: &LinkTypeMetadata) -> Result<()> {
+    let function_name = rust_identifier(&snake_case(&link.api_name));
+    let target_type = model_type_name(&link.target_type);
+    writeln!(
+        output,
+        "/// Load `{}` links from `{}` to `{}`.",
+        link.api_name, link.source_type, link.target_type
+    )
+    .expect("writing to String cannot fail");
+    writeln!(
+        output,
+        "pub async fn {function_name}(client: &osdk_rs::FoundryClient, primary_key: &str, pagination: osdk_rs::Pagination) -> osdk_rs::Result<osdk_rs::Page<{target_type}>> {{"
+    )
+    .expect("writing to String cannot fail");
+    writeln!(
+        output,
+        "    client.list_linked_objects({}, {}, primary_key, {}, pagination).await",
+        rust_string(ontology),
+        rust_string(&link.source_type),
+        rust_string(&link.api_name)
+    )
+    .expect("writing to String cannot fail");
+    output.push_str("}\n\n");
+    Ok(())
+}
+
 fn generate_query(output: &mut String, ontology: &str, query: &QueryTypeMetadata) -> Result<()> {
-    validate_identifier(&query.api_name)?;
-    let type_name = pascal_case(&query.api_name);
+    let type_name = model_type_name(&query.api_name);
     generate_parameters(output, &format!("{type_name}Params"), &query.parameters)?;
     writeln!(output, "impl Query for {type_name}Params {{").expect("writing to String cannot fail");
     writeln!(
@@ -433,12 +558,11 @@ fn generate_parameters(
     let mut parameters = parameters.iter().collect::<Vec<_>>();
     parameters.sort_by(|left, right| left.api_name.cmp(&right.api_name));
     for parameter in parameters {
-        validate_identifier(&parameter.api_name)?;
         writeln!(
             output,
             "    #[serde(rename = {})]\n    pub {}: {},",
             rust_string(&parameter.api_name),
-            snake_case(&parameter.api_name),
+            rust_identifier(&snake_case(&parameter.api_name)),
             data_type(parameter.data_type.as_ref(), !parameter.required)
         )
         .expect("writing to String cannot fail");
@@ -462,7 +586,7 @@ fn data_type(data_type: Option<&DataTypeMetadata>, nullable: bool) -> String {
     }
 }
 
-fn type_name(data_type: &DataTypeMetadata) -> String {
+pub fn type_name(data_type: &DataTypeMetadata) -> String {
     match data_type.type_name.as_str() {
         "string" | "date" | "timestamp" | "geohash" => "String".to_owned(),
         "integer" => "i32".to_owned(),
@@ -508,22 +632,22 @@ fn known_data_type(data_type: &DataTypeMetadata) -> bool {
     )
 }
 
-fn validate_identifier(value: &str) -> Result<()> {
-    let mut chars = value.chars();
-    let valid = chars
+pub(crate) fn model_type_name(value: &str) -> String {
+    let name = pascal_case(value);
+    if name
+        .chars()
         .next()
-        .is_some_and(|character| character == '_' || character.is_ascii_alphabetic())
-        && chars.all(|character| character == '_' || character.is_ascii_alphanumeric());
-    if valid {
-        Ok(())
+        .is_some_and(|character| character.is_ascii_alphabetic() || character == '_')
+    {
+        name
     } else {
-        Err(Error::InvalidIdentifier(value.to_owned()))
+        format!("Type{name}")
     }
 }
 
 fn pascal_case(value: &str) -> String {
     value
-        .split('_')
+        .split(|character: char| !character.is_ascii_alphanumeric())
         .filter(|part| !part.is_empty())
         .map(|part| {
             let mut chars = part.chars();
@@ -537,13 +661,39 @@ fn pascal_case(value: &str) -> String {
 
 fn snake_case(value: &str) -> String {
     let mut output = String::new();
+    let mut needs_separator = false;
     for (index, character) in value.chars().enumerate() {
-        if character.is_ascii_uppercase() && index > 0 {
+        if !character.is_ascii_alphanumeric() {
+            if !output.is_empty() {
+                needs_separator = true;
+            }
+            continue;
+        }
+        if (character.is_ascii_uppercase() && index > 0 || needs_separator)
+            && !output.ends_with('_')
+        {
             output.push('_');
         }
+        needs_separator = false;
         output.push(character.to_ascii_lowercase());
     }
     output
+}
+
+fn rust_identifier(value: &str) -> String {
+    const KEYWORDS: &[&str] = &[
+        "as", "break", "const", "continue", "crate", "else", "enum", "extern", "false", "fn",
+        "for", "if", "impl", "in", "let", "loop", "match", "mod", "move", "mut", "pub", "ref",
+        "return", "self", "Self", "static", "struct", "super", "trait", "true", "type", "unsafe",
+        "use", "where", "while", "async", "await", "dyn", "abstract", "become", "box", "do",
+        "final", "macro", "override", "priv", "typeof", "unsized", "virtual", "yield", "try",
+        "gen",
+    ];
+    if KEYWORDS.contains(&value) {
+        format!("r#{value}")
+    } else {
+        value.to_owned()
+    }
 }
 
 fn rust_string(value: &str) -> String {

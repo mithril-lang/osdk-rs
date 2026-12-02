@@ -1,0 +1,1242 @@
+{
+  "actions": [
+    {
+      "apiName": "addLinearIssueLabel",
+      "displayName": "Add Linear issue label",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "label-add"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "linear"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#addLinearIssueLabel",
+      "kind": "modify",
+      "objectType": "linearIssue",
+      "parameters": [
+        "label"
+      ]
+    },
+    {
+      "apiName": "appendBotMemoryFact",
+      "displayName": "Append bot memory fact",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "none"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "bot-memory"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        },
+        {
+          "property": "state",
+          "type": "string",
+          "value": "active"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#appendBotMemoryFact",
+      "kind": "create",
+      "objectType": "botMemoryFact",
+      "parameters": [
+        "botSlug",
+        "fact",
+        "id",
+        "recordedAt"
+      ]
+    },
+    {
+      "apiName": "assignLinearIssue",
+      "displayName": "Assign Linear issue",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "assign"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "linear"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#assignLinearIssue",
+      "kind": "modify",
+      "objectType": "linearIssue",
+      "parameters": [
+        "assignee"
+      ]
+    },
+    {
+      "apiName": "commentGithubPullRequest",
+      "displayName": "Comment on GitHub pull request",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "comment"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "github"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "false"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#commentGithubPullRequest",
+      "kind": "modify",
+      "objectType": "githubPullRequest",
+      "parameters": [
+        "comment"
+      ]
+    },
+    {
+      "apiName": "commentLinearIssue",
+      "displayName": "Comment on Linear issue",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "comment"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "linear"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "false"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#commentLinearIssue",
+      "kind": "modify",
+      "objectType": "linearIssue",
+      "parameters": [
+        "comment"
+      ]
+    },
+    {
+      "apiName": "createOrcAutomation",
+      "displayName": "Create Orca automation",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "automation-create"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#createOrcAutomation",
+      "kind": "create",
+      "objectType": "orcAutomation",
+      "parameters": [
+        "botSlug",
+        "createdAt",
+        "id",
+        "kind",
+        "name",
+        "schedule",
+        "status"
+      ]
+    },
+    {
+      "apiName": "createOrcItem",
+      "displayName": "Create Orca item",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "none"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#createOrcItem",
+      "kind": "create",
+      "objectType": "orcItem",
+      "parameters": [
+        "botSlug",
+        "createdAt",
+        "doneMeans",
+        "id",
+        "status",
+        "title"
+      ]
+    },
+    {
+      "apiName": "disableOrcAutomation",
+      "displayName": "Disable Orca automation",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "automation-disable"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        },
+        {
+          "property": "status",
+          "type": "string",
+          "value": "disabled"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#disableOrcAutomation",
+      "kind": "modify",
+      "objectType": "orcAutomation",
+      "parameters": [
+        "updatedAt"
+      ]
+    },
+    {
+      "apiName": "enableOrcAutomation",
+      "displayName": "Enable Orca automation",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "automation-enable"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        },
+        {
+          "property": "status",
+          "type": "string",
+          "value": "active"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#enableOrcAutomation",
+      "kind": "modify",
+      "objectType": "orcAutomation",
+      "parameters": [
+        "updatedAt"
+      ]
+    },
+    {
+      "apiName": "forgetBotMemoryFact",
+      "displayName": "Forget bot memory fact",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "none"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "bot-memory"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        },
+        {
+          "property": "state",
+          "type": "string",
+          "value": "forgotten"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#forgetBotMemoryFact",
+      "kind": "modify",
+      "objectType": "botMemoryFact",
+      "parameters": []
+    },
+    {
+      "apiName": "mergeGithubPullRequest",
+      "displayName": "Merge GitHub pull request",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "merge-safe-merge"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "github"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "false"
+        },
+        {
+          "property": "state",
+          "type": "string",
+          "value": "merged"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#mergeGithubPullRequest",
+      "kind": "modify",
+      "objectType": "githubPullRequest",
+      "parameters": [
+        "headSha"
+      ]
+    },
+    {
+      "apiName": "postSlackMessage",
+      "displayName": "Post Slack message",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "send"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "slack"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "false"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#postSlackMessage",
+      "kind": "create",
+      "objectType": "slackPost",
+      "parameters": [
+        "channel",
+        "id",
+        "postedAt",
+        "text",
+        "threadTs"
+      ]
+    },
+    {
+      "apiName": "reviewCommentGithubPullRequest",
+      "displayName": "Review-comment GitHub pull request",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "review-comment"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "github"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "false"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#reviewCommentGithubPullRequest",
+      "kind": "modify",
+      "objectType": "githubPullRequest",
+      "parameters": [
+        "reviewComment",
+        "verdict"
+      ]
+    },
+    {
+      "apiName": "sendOrcMessage",
+      "displayName": "Send Orca message",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "send"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "false"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#sendOrcMessage",
+      "kind": "create",
+      "objectType": "orcMessage",
+      "parameters": [
+        "id",
+        "recipientBot",
+        "senderBot",
+        "sentAt",
+        "subject",
+        "type"
+      ]
+    },
+    {
+      "apiName": "setLinearIssueState",
+      "displayName": "Set Linear issue state",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "state-update"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "linear"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#setLinearIssueState",
+      "kind": "modify",
+      "objectType": "linearIssue",
+      "parameters": [
+        "state"
+      ]
+    },
+    {
+      "apiName": "updateOrcAutomation",
+      "displayName": "Update Orca automation",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "automation-update"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#updateOrcAutomation",
+      "kind": "modify",
+      "objectType": "orcAutomation",
+      "parameters": [
+        "botSlug",
+        "kind",
+        "name",
+        "schedule",
+        "updatedAt"
+      ]
+    },
+    {
+      "apiName": "updateOrcItem",
+      "displayName": "Update Orca item",
+      "fixed": [
+        {
+          "property": "authOperation",
+          "type": "string",
+          "value": "none"
+        },
+        {
+          "property": "destination",
+          "type": "string",
+          "value": "organizer"
+        },
+        {
+          "property": "restorable",
+          "type": "boolean",
+          "value": "true"
+        }
+      ],
+      "iri": "https://mithril.fund/ns/org-objects/v1#updateOrcItem",
+      "kind": "modify",
+      "objectType": "orcItem",
+      "parameters": [
+        "doneMeans",
+        "status",
+        "title"
+      ]
+    }
+  ],
+  "interfaces": [],
+  "links": [],
+  "namespace": "https://mithril.fund/ns/org-objects/v1#",
+  "objectTypes": [
+    {
+      "apiName": "botMemoryFact",
+      "displayName": "Bot memory fact",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact",
+      "pluralDisplayName": "Bot memory facts",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "botSlug",
+          "array": false,
+          "displayName": "Bot slug",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.botSlug",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "fact",
+          "array": false,
+          "displayName": "Fact",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.fact",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "recordedAt",
+          "array": false,
+          "displayName": "Recorded at",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.recordedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "state",
+          "array": false,
+          "displayName": "State",
+          "iri": "https://mithril.fund/ns/org-objects/v1#botMemoryFact.state",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "fact"
+    },
+    {
+      "apiName": "githubPullRequest",
+      "displayName": "GitHub pull request",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest",
+      "pluralDisplayName": "GitHub pull requests",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "comment",
+          "array": false,
+          "displayName": "Comment",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.comment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "headSha",
+          "array": false,
+          "displayName": "Head SHA",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.headSha",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "number",
+          "array": false,
+          "displayName": "Number",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.number",
+          "required": false,
+          "type": "integer"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "reviewComment",
+          "array": false,
+          "displayName": "Review comment",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.reviewComment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "state",
+          "array": false,
+          "displayName": "State",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.state",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "title",
+          "array": false,
+          "displayName": "Title",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.title",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "verdict",
+          "array": false,
+          "displayName": "Verdict",
+          "iri": "https://mithril.fund/ns/org-objects/v1#githubPullRequest.verdict",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "title"
+    },
+    {
+      "apiName": "linearIssue",
+      "displayName": "Linear issue",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue",
+      "pluralDisplayName": "Linear issues",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "assignee",
+          "array": false,
+          "displayName": "Assignee",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.assignee",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "comment",
+          "array": false,
+          "displayName": "Comment",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.comment",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "identifier",
+          "array": false,
+          "displayName": "Identifier",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.identifier",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "state",
+          "array": false,
+          "displayName": "State",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.state",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "title",
+          "array": false,
+          "displayName": "Title",
+          "iri": "https://mithril.fund/ns/org-objects/v1#linearIssue.title",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "title"
+    },
+    {
+      "apiName": "orcAutomation",
+      "displayName": "Orca automation",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation",
+      "pluralDisplayName": "Orca automations",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "botSlug",
+          "array": false,
+          "displayName": "Bot slug",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.botSlug",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "createdAt",
+          "array": false,
+          "displayName": "Created at",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.createdAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "kind",
+          "array": false,
+          "displayName": "Kind",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.kind",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "name",
+          "array": false,
+          "displayName": "Name",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.name",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "schedule",
+          "array": false,
+          "displayName": "Schedule",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.schedule",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "status",
+          "array": false,
+          "displayName": "Status",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "updatedAt",
+          "array": false,
+          "displayName": "Updated at",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcAutomation.updatedAt",
+          "required": false,
+          "type": "timestamp"
+        }
+      ],
+      "titleProperty": "name"
+    },
+    {
+      "apiName": "orcItem",
+      "displayName": "Orca item",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#orcItem",
+      "pluralDisplayName": "Orca items",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "botSlug",
+          "array": false,
+          "displayName": "Bot slug",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.botSlug",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "createdAt",
+          "array": false,
+          "displayName": "Created at",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.createdAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "doneMeans",
+          "array": false,
+          "displayName": "Done means",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.doneMeans",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "status",
+          "array": false,
+          "displayName": "Status",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.status",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "title",
+          "array": false,
+          "displayName": "Title",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcItem.title",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "title"
+    },
+    {
+      "apiName": "orcMessage",
+      "displayName": "Orca message",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage",
+      "pluralDisplayName": "Orca messages",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "recipientBot",
+          "array": false,
+          "displayName": "Recipient bot",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.recipientBot",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "senderBot",
+          "array": false,
+          "displayName": "Sender bot",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.senderBot",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "sentAt",
+          "array": false,
+          "displayName": "Sent at",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.sentAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "subject",
+          "array": false,
+          "displayName": "Subject",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.subject",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "type",
+          "array": false,
+          "displayName": "Type",
+          "iri": "https://mithril.fund/ns/org-objects/v1#orcMessage.type",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "subject"
+    },
+    {
+      "apiName": "slackPost",
+      "displayName": "Slack post",
+      "implements": [],
+      "iri": "https://mithril.fund/ns/org-objects/v1#slackPost",
+      "pluralDisplayName": "Slack posts",
+      "primaryKey": "id",
+      "properties": [
+        {
+          "apiName": "authOperation",
+          "array": false,
+          "displayName": "Auth operation",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.authOperation",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "channel",
+          "array": false,
+          "displayName": "Channel",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.channel",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "destination",
+          "array": false,
+          "displayName": "Destination",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.destination",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "id",
+          "array": false,
+          "displayName": "ID",
+          "iri": "https://mithril.fund/ns/org-objects/v1#id",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "apiName": "label",
+          "array": false,
+          "displayName": "Label",
+          "iri": "https://mithril.fund/ns/org-objects/v1#label",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "postedAt",
+          "array": false,
+          "displayName": "Posted at",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.postedAt",
+          "required": false,
+          "type": "timestamp"
+        },
+        {
+          "apiName": "restorable",
+          "array": false,
+          "displayName": "Restorable",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.restorable",
+          "required": false,
+          "type": "boolean"
+        },
+        {
+          "apiName": "text",
+          "array": false,
+          "displayName": "Text",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.text",
+          "required": false,
+          "type": "string"
+        },
+        {
+          "apiName": "threadTs",
+          "array": false,
+          "displayName": "Thread ts",
+          "iri": "https://mithril.fund/ns/org-objects/v1#slackPost.threadTs",
+          "required": false,
+          "type": "string"
+        }
+      ],
+      "titleProperty": "channel"
+    }
+  ],
+  "ontologyId": "https://mithril.fund/ontology/org-objects-v1",
+  "schemaVersion": "mithril-osdk-ir/1",
+  "sharedPropertyTypes": [],
+  "valueTypes": []
+}
