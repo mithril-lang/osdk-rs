@@ -1,5 +1,7 @@
 # Changelog
 
+<!-- ontology-document: doc-changelog -->
+
 ## 0.2.0 - 2026-12-02
 
 - Added `--from-maker-ir` for ontology JSON produced by `@osdk/maker`.

@@ -1,0 +1,53 @@
+{
+ "@context": "https://mithril.fund/context/v1",
+ "@graph": [
+  {
+   "@id": "doc-github-issue-template-codegen-ir",
+   "@type": "https://mithril.fund/ns/v1#Document",
+   "path": ".github/ISSUE_TEMPLATE/codegen-ir.md",
+   "kind": "memo",
+   "title": ".github/ISSUE_TEMPLATE/codegen-ir.md",
+   "purpose": "name: Codegen Ontology-as-Code IR support about: Add Mithril IR as an alternate codegen input title: \"Support Mithril Ontology-as-Code IR codegen input\" labels: enhancement",
+   "sources": [],
+   "activityId": null,
+   "registeredAt": "2026-12-14T14:07:32Z",
+   "body": "---\nname: Codegen Ontology-as-Code IR support\nabout: Add Mithril IR as an alternate codegen input\ntitle: \"Support Mithril Ontology-as-Code IR codegen input\"\nlabels: enhancement\n---\n\nAccept `ontology/osdk/*.ir.json` from `mithril-lang/mithril-fund` as an\nalternative to Foundry full ontology metadata. Preserve deterministic output,\nfilters, and generated-code compile coverage.\n"
+  },
+  {
+   "@id": "doc-changelog",
+   "@type": "https://mithril.fund/ns/v1#Document",
+   "path": "CHANGELOG.md",
+   "kind": "memo",
+   "title": "Changelog",
+   "purpose": "- Added `--from-maker-ir` for ontology JSON produced by `@osdk/maker`. - Added `--from-mithril-ir` for one Mithril canonical IR file or a directory of `*.ir.json` files. - Added `--from-mts` convenien",
+   "sources": [],
+   "activityId": null,
+   "registeredAt": "2026-12-14T14:07:32Z",
+   "body": "# Changelog\n\n## 0.2.0 - 2026-12-02\n\n- Added `--from-maker-ir` for ontology JSON produced by `@osdk/maker`.\n- Added `--from-mithril-ir` for one Mithril canonical IR file or a directory of\n  `*.ir.json` files.\n- Added `--from-mts` convenience generation through the pinned\n  `@osdk/maker@0.94.0` command.\n- Added object properties, primary keys, actions, links, interfaces, shared\n  properties, and value-type normalization.\n- Added typed link loaders when both endpoints are present in generated output.\n- Added warnings and `// unsupported: ...` comments for constructs that cannot\n  be represented, while continuing deterministic generation.\n- Added verbatim Mithril fixtures, golden tests, and generated-code compilation\n  coverage against `osdk-rs`.\n- Preserved the existing Foundry `--metadata` and live `--url` inputs.\n\n## 0.1.0 - 2026-12-01\n\n- Initial `osdk-rs` runtime and Foundry metadata code generator release.\n"
+  },
+  {
+   "@id": "doc-readme",
+   "@type": "https://mithril.fund/ns/v1#Document",
+   "path": "README.md",
+   "kind": "readme",
+   "title": "osdk-rs",
+   "purpose": "Unofficial and community-maintained. This project is not affiliated with or endorsed by Palantir Technologies. \"Palantir\" and \"Foundry\" are their trademarks.",
+   "sources": [],
+   "activityId": null,
+   "registeredAt": "2026-12-14T14:07:32Z",
+   "body": "# osdk-rs\n\n**Unofficial and community-maintained. This project is not affiliated with or\nendorsed by Palantir Technologies. \"Palantir\" and \"Foundry\" are their\ntrademarks.**\n\n`osdk-rs` is an independent, asynchronous Rust client for the Foundry Platform\nAPI and Ontology API v2. It provides a runtime client, generic JSON APIs, typed\ntraits, and `osdk-rs-gen`, a deterministic generator for Rust object, action,\nand query models.\n\nPalantir officially ships SDKs for TypeScript, Python, and Java. This project\ndoes not use Palantir branding and is not a substitute for official support.\nUse only infrastructure and credentials you are authorized to access.\n\n## Workspace\n\n- `osdk-rs`: `FoundryClient`, authentication providers, typed errors, retries,\n  pagination streams, Ontology v2 routes, and typed model traits.\n- `osdk-rs-gen`: The `osdk-rs-gen` CLI and library for generating Rust source\n  from full ontology metadata JSON.\n\n## Quick start\n\n```rust,no_run\nuse osdk_rs::{FoundryClient, Pagination, Result, StaticTokenProvider};\n\n# async fn example() -> Result<()> {\nlet client = FoundryClient::builder(\n    \"https://example.invalid\",\n    StaticTokenProvider::new(std::env::var(\"FOUNDRY_TOKEN\").unwrap()),\n)\n.build()?;\n\nlet page = client\n    .list_objects_untyped(\"ontology-api-name\", \"ExampleObject\", Pagination::with_page_size(50))\n    .await?;\nprintln!(\"{}\", page.data.len());\n# Ok(())\n# }\n```\n\nConfidential clients can use `OAuth2TokenProvider`. It requests the token from\n`/multipass/api/oauth2/token`, caches it, and refreshes before expiry. Requests\nretry `429` and `503` with exponential backoff and honor `Retry-After` seconds.\n\nPagination is available through concrete page methods and through streams:\n\n```rust,no_run\n# use futures::StreamExt;\n# use osdk_rs::{FoundryClient, Result};\n# async fn example(client: FoundryClient) -> Result<()> {\nlet mut objects = client.list_objects_stream::<serde_json::Value>(\n    \"ontology-api-name\", \"ExampleObject\", 100,\n);\nwhile let Some(object) = objects.next().await {\n    println!(\"{}\", object?);\n}\n# Ok(())\n# }\n```\n\n## Code generation\n\nGenerate from saved full ontology metadata:\n\n```sh\nosdk-rs-gen \\\n  --metadata ontology.json \\\n  --ontology example-ontology \\\n  --output src/generated.rs\n```\n\nGenerate from the live Foundry endpoint with a token in an environment variable:\n\n```sh\nosdk-rs-gen \\\n  --url https://example.invalid \\\n  --token-env FOUNDRY_TOKEN \\\n  --ontology example-ontology \\\n  --output src/generated.rs\n```\n\nUse repeated `--object-types`, `--actions`, and `--queries` flags to narrow the\noutput. The generator sorts models and emits deterministic, rustfmt-formatted\nsource. It maps string, integer, long, double, boolean, date, timestamp,\ndecimal, geopoint, geoshape, attachment, array, and struct types. Unsupported\nproperty types become `serde_json::Value` with a generated comment. Generated\ndecimal properties require the `rust_decimal` dependency in the consuming crate.\n\n## Generate from Ontology-as-Code (.mts)\n\n`osdk-rs-gen` accepts both Maker JSON and Mithril's canonical IR. The\ncanonical IR can be a single `.ir.json` file or a directory containing every\n`*.ir.json` file. A directory input generates the union of those ontologies.\n\nGenerate directly from an `@osdk/maker` module:\n\n```sh\nosdk-rs-gen \\\n  --from-mts ontology.mts \\\n  --ontology example-ontology \\\n  --output src/generated.rs\n```\n\n`--from-mts` first resolves `@osdk/maker` for the `.mts` project, then runs that\npackage's pinned Maker CLI with arguments passed directly, without a shell\nstring:\n\n```sh\nnpx --yes --package @osdk/maker@0.94.0 -c '<resolve package CLI>'\nnode <resolved-maker-cli> -i <file.mts> -o <temporary-maker-json>\n```\n\nNode and npm must be installed. The `.mts` source must be able to resolve its\n`@osdk/maker` import, for example from the project containing that dependency.\nThe command reports an error when `npx` is unavailable or Maker cannot resolve\nthe module.\n\nUse saved Maker output when a Node toolchain is not available at generation\ntime, or when the JSON was produced in another build step:\n\n```sh\nosdk-rs-gen \\\n  --from-maker-ir ontology.maker.json \\\n  --ontology example-ontology \\\n  --output src/generated.rs\n```\n\nGenerate from a Mithril canonical IR file:\n\n```sh\nosdk-rs-gen \\\n  --from-mithril-ir ontology.ir.json \\\n  --output src/generated.rs\n```\n\nGenerate all canonical IR files in a directory:\n\n```sh\nosdk-rs-gen \\\n  --from-mithril-ir ontology/osdk \\\n  --output src/generated.rs\n```\n\nMaker JSON and Mithril IR are normalized into the same model as saved Foundry\nmetadata. Object and action property types use the existing Rust mappings.\nWhen Maker JSON has no ontology API name, `--from-mts` and `--from-maker-ir`\nuse the input filename stem, such as `admission-v1` from\n`admission-v1.maker.json`. Pass `--ontology` to override that fallback. Value\ntypes map to their nearest scalar type. Maker and Mithril links are retained\nand emitted as typed `list_linked_objects` helpers when both endpoints are\ngenerated. Unsupported constructs generate `// unsupported: ...` comments and\nwarnings on stderr while generation continues. Output remains deterministic.\n\n## Development\n\n```sh\ncargo fmt --check\ncargo clippy --all-targets -- -D warnings\ncargo test\ncargo doc --workspace --no-deps\n```\n\nMithril Ontology-as-Code IR, Maker JSON, and direct `.mts` generation are\nsupported in v0.2.0. The existing `--metadata` and `--url` Foundry inputs remain\navailable.\n\n## License\n\nApache-2.0. API shapes are derived from publicly documented Foundry Platform\nAPIs and may follow Apache-2.0 Palantir SDK repositories. See `NOTICE`.\n\n"
+  },
+  {
+   "@id": "doc-osdk-rs-gen-tests-fixtures-mithril-readme",
+   "@type": "https://mithril.fund/ns/v1#Document",
+   "path": "osdk-rs-gen/tests/fixtures/mithril/README.md",
+   "kind": "readme",
+   "title": "Mithril Ontology-as-Code fixtures",
+   "purpose": "These files are copied verbatim from `mithril-lang/mithril-fund` commit `fd028697bd7fbd66d4f313551bc9184c7a9ff9d1` (2026-12-02).",
+   "sources": [],
+   "activityId": null,
+   "registeredAt": "2026-12-14T14:07:32Z",
+   "body": "# Mithril Ontology-as-Code fixtures\n\nThese files are copied verbatim from `mithril-lang/mithril-fund` commit\n`fd028697bd7fbd66d4f313551bc9184c7a9ff9d1` (2026-12-02).\n\n- `admission-v1.ir.json`, `admission-v1.mts`, `admission-v1.maker.json`\n- `deferred-work-v1.ir.json`, `deferred-work-v1.mts`, `deferred-work-v1.maker.json`\n- `org-objects-v1.ir.json`, `org-objects-v1.mts`, `org-objects-v1.maker.json`\n\nThe `.ir.json` and `.mts` files came from `ontology/osdk/` unchanged. The\n`.maker.json` files were generated with the repository's pinned\n`@osdk/maker@0.94.0` using:\n\n```sh\nnode node_modules/@osdk/maker/bin/maker.mjs -i ontology/osdk/<name>.mts -o <name>.maker.json\n```\n\nThe MTS modules import `@osdk/maker`, so their source location must be able to\nresolve that package (for example inside a Node project with the dependency\ninstalled, or with a `node_modules` symlink beside the temporary source).\n"
+  }
+ ]
+}

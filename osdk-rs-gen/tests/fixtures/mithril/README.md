@@ -1,5 +1,7 @@
 # Mithril Ontology-as-Code fixtures
 
+<!-- ontology-document: doc-osdk-rs-gen-tests-fixtures-mithril-readme -->
+
 These files are copied verbatim from `mithril-lang/mithril-fund` commit
 `fd028697bd7fbd66d4f313551bc9184c7a9ff9d1` (2026-12-02).
 
