@@ -1,5 +1,7 @@
 # osdk-rs
 
+<!-- ontology-document: doc-readme -->
+
 **Unofficial and community-maintained. This project is not affiliated with or
 endorsed by Palantir Technologies. "Palantir" and "Foundry" are their
 trademarks.**
